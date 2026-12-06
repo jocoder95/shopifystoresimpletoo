@@ -1,0 +1,38 @@
+/* lilsistas polish: loaded after the theme's own styles (layout/theme.liquid).
+   Body text uses the dark ink from Theme settings > Typography (page text colour);
+   headings and the main menu keep the brand red. */
+:root {
+  --lil-heading: #d00d0d;
+}
+
+/* Headings in brand red, unless a block sets its own text colour (--color) */
+:is(
+  h1, h2, h3, .h1, .h2, .h3,
+  .text-block.h1 > *, .text-block.h2 > *, .text-block.h3 > *,
+  .text-block.h1 :is(h1, h2, h3), .text-block.h2 :is(h1, h2, h3), .text-block.h3 :is(h1, h2, h3)
+) {
+  color: var(--color, var(--lil-heading));
+}
+
+/* Main menu words in brand red */
+.menu-list__link,
+.menu-list__link-title {
+  color: var(--lil-heading);
+}
+
+/* Buy it now: an outline button, so Add to cart is the one filled action */
+button.shopify-payment-button__button--unbranded,
+button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  --button-color: var(--color-primary-button-background);
+  --button-background-color: transparent;
+  --button-border-color: var(--color-primary-button-background);
+  --button-border-width: 1.5px;
+}
+button.shopify-payment-button__button--unbranded:hover:not([disabled]) {
+  --button-background-color: rgb(204 63 80 / 0.08);
+}
+
+/* Headings on photo banners keep the banner's own (white) text colour */
+:is(.universal-collection__hero, .vintage-roses__hero, .butterfly-meadow__hero):is(.universal-collection__hero, .vintage-roses__hero, .butterfly-meadow__hero) :is(h1, h2, h3, .h1, .h2, .h3) {
+  color: inherit;
+}

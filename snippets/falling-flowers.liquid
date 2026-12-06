@@ -58,9 +58,10 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    opacity: 0.55;
+    opacity: 0.5;
     mix-blend-mode: multiply;
-    mask-image: linear-gradient(90deg, #000, #0008 25%, #0003 50%, #0008 75%, #000);
+    /* clear in the middle, where the heading and text sit */
+    mask-image: linear-gradient(90deg, #000, #0007 20%, transparent 36%, transparent 64%, #0007 80%, #000);
   }
 
   .floral-background__fall {

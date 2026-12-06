@@ -36,34 +36,53 @@
 ></div>
 
 
-<div class="universal-collection__hero">
-  {% if collection.image %}
-    {{
-      collection.image
-      | image_url: width: 2000
-      | image_tag:
-        loading: 'eager',
-        class: 'universal-collection__hero-image'
-    }}
-  {% endif %}
-
-  <div class="universal-collection__hero-content">
-    <p class="universal-collection__eyebrow">
-      COLLECTION
-    </p>
-
-    <h1 class="universal-collection__title">
-      {{ collection.title }}
-    </h1>
-
-    {% if collection.description != blank %}
-      <div class="universal-collection__description">
-        {{ collection.description }}
-      </div>
-    {% endif %}
+{% if collection.handle == 'all' %}
+  {% comment %} The all-products page: a plain shop header, then the product grid {% endcomment %}
+  <div class="section section--page-width shop-all">
+    <div class="shop-all__inner">
+      <h1 class="shop-all__title">{{ section.settings.all_heading | default: collection.title | escape }}</h1>
+      {% if section.settings.all_text != blank %}
+        <p class="shop-all__text">{{ section.settings.all_text | escape }}</p>
+      {% endif %}
+      {% if section.settings.all_collections != blank %}
+        <nav class="shop-all__pills" aria-label="Collections">
+          <a class="shop-all__pill" href="{{ collection.url }}" aria-current="page">All</a>
+          {% for c in section.settings.all_collections %}
+            <a class="shop-all__pill" href="{{ c.url }}">{{ c.title | escape }}</a>
+          {% endfor %}
+        </nav>
+      {% endif %}
+    </div>
   </div>
-</div>
+{% else %}
+  <div class="universal-collection__hero">
+    {% if collection.image %}
+      {{
+        collection.image
+        | image_url: width: 2000
+        | image_tag:
+          loading: 'eager',
+          class: 'universal-collection__hero-image'
+      }}
+    {% endif %}
 
+    <div class="universal-collection__hero-content">
+      <p class="universal-collection__eyebrow">
+        COLLECTION
+      </p>
+
+      <h1 class="universal-collection__title">
+        {{ collection.title }}
+      </h1>
+
+      {% if collection.description != blank %}
+        <div class="universal-collection__description">
+          {{ collection.description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
 
 {% # theme-check-disable-next-line UnknownFilter %}
 <collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
@@ -122,6 +141,36 @@
     </div>
   </results-list>
 </collection-component>
+
+{% stylesheet %}
+  .shop-all { padding-block: 56px 8px; }
+  .shop-all__inner { display: flex; flex-direction: column; gap: 16px; }
+  .shop-all__title { margin: 0; font-size: clamp(44px, 5.5vw, 80px); line-height: 1.05; }
+  .shop-all__text { margin: 0; max-inline-size: 52ch; }
+  .shop-all__pills { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+  .shop-all__pill {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    padding-inline: 18px;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.25);
+    color: var(--color-foreground);
+    text-decoration: none;
+    font-size: 15px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .shop-all__pill:hover { border-color: var(--color-primary-button-background); }
+  .shop-all__pill[aria-current='page'] {
+    background: var(--color-primary-button-background);
+    border-color: var(--color-primary-button-background);
+    color: var(--color-primary-button-text);
+  }
+  @media screen and (max-width: 749px) {
+    .shop-all { padding-block: 36px 0; }
+    .shop-all__pill { min-block-size: 40px; padding-inline: 14px; font-size: 14px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -222,6 +271,28 @@
         }
       ],
       "default": "centered"
+    },
+    {
+      "type": "header",
+      "content": "All products page"
+    },
+    {
+      "type": "text",
+      "id": "all_heading",
+      "label": "Heading",
+      "default": "Shop all"
+    },
+    {
+      "type": "text",
+      "id": "all_text",
+      "label": "Line under the heading",
+      "default": "Every lilsistas piece, from newborn to 12 years."
+    },
+    {
+      "type": "collection_list",
+      "id": "all_collections",
+      "label": "Collection buttons",
+      "limit": 8
     },
     {
       "type": "checkbox",
